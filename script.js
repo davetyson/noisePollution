@@ -39,6 +39,69 @@ noisePollution.formspreeClear = () => {
     }
 }
 
+// Quote slider function
+noisePollution.quoteSlider = () => {
+    const slides = document.querySelectorAll('.quoteSlide');
+    const dotsBox = document.querySelector('.quoteDots');
+    const slider = document.querySelector('.quoteSlider');
+    if (!slides.length) return;
+
+    let current = 0;
+    let timer;
+
+    // Build one dot button per quote
+    const dots = [...slides].map((slide, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Show quote ${i + 1}`);
+        dot.addEventListener('click', () => {
+            showSlide(i);
+            restart();
+        });
+        dotsBox.appendChild(dot);
+        return dot;
+    });
+
+    const showSlide = (index) => {
+        slides[current].classList.remove('activeQuote');
+        dots[current].classList.remove('activeDot');
+        current = index;
+        slides[current].classList.add('activeQuote');
+        dots[current].classList.add('activeDot');
+    };
+
+    let hovered = false;
+    let focused = false;
+
+    const next = () => showSlide((current + 1) % slides.length);
+    const stop = () => clearInterval(timer);
+    const start = () => {
+        stop(); // always clear first so only one timer ever runs
+        if (!hovered && !focused) {
+            timer = setInterval(next, 5000);
+        }
+    };
+    const restart = start;
+
+    // Pause while hovered or focused so people can finish reading
+    slider.addEventListener('mouseenter', () => { hovered = true; stop(); });
+    slider.addEventListener('mouseleave', () => { hovered = false; start(); });
+    slider.addEventListener('focusin', (e) => {
+        // Only pause for keyboard focus, not mouse clicks on the dots
+        if (!e.target.matches(':focus-visible')) return;
+        focused = true;
+        stop();
+    });    slider.addEventListener('focusout', (e) => {
+        // Ignore focus moving between dots inside the slider
+        if (slider.contains(e.relatedTarget)) return;
+        focused = false;
+        start();
+    });
+
+    showSlide(0);
+    start();
+}
+
 // Initialize noisePollution
 noisePollution.init = () => {
 
@@ -47,6 +110,7 @@ noisePollution.init = () => {
     noisePollution.formspreeClear();
     noisePollution.mobileMenu('click');
     noisePollution.mobileMenu('keypress');
+    noisePollution.quoteSlider();
 }
 
 // Call noisePollution initialization

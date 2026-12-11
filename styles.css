@@ -413,6 +413,80 @@ footer {
     color: #FF4031;
 }
 
+/* Quote slider styles */
+.quoteSlider {
+    margin: 10px auto 40px auto;
+    max-width: 900px;
+    text-align: center;
+}
+
+.quoteTrack {
+    display: grid;
+}
+
+.quoteSlide {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.quoteSlide.activeQuote {
+    opacity: 1;
+    visibility: visible;
+}
+
+.quoteSlide blockquote {
+    margin: 0;
+    padding: 0 20px;
+}
+
+.quoteText {
+    font-size: 1.5rem;
+    font-style: italic;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+}
+
+.quoteName {
+    color: #FF4031;
+    font-family: cooper, sans-serif;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.quoteDots {
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.quoteDots button {
+    width: 14px;
+    height: 14px;
+    padding: 0;
+    margin: 0;
+    border-radius: 50%;
+    border: 2px solid #212121;
+    background-color: transparent;
+}
+
+.quoteDots button:hover,
+.quoteDots button:focus,
+.quoteDots button.activeDot {
+    background-color: #FF4031;
+    border-color: #FF4031;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .quoteSlide {
+        transition: none;
+    }
+}
+
 /* Media Queries */
 @media (max-width: 768px) {
     body {
@@ -454,6 +528,10 @@ footer {
     .introductionText {
         text-align: center;
         width: 100%;
+    }
+
+    .programTitle {
+        text-align: center;
     }
     .introductionFig {
         width: auto;
@@ -517,3 +595,9 @@ footer {
     }
 }
 
+    .quoteText {
+        font-size: 1.25rem;
+    }
+    .quoteName {
+        font-size: 1rem;
+    }
