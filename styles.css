@@ -475,7 +475,7 @@ footer {
 }
 
 .quoteDots button:hover,
-.quoteDots button:focus,
+.quoteDots button:focus-visible,
 .quoteDots button.activeDot {
     background-color: #FF4031;
     border-color: #FF4031;
